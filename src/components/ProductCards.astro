@@ -1,0 +1,344 @@
+---
+const featured = {
+  img: "/images/teja2.jpg",
+  alt: "Tejas cerámicas para cubierta en Toledo - Suministros Morcuende",
+  badge: "Producto Estrella",
+  title: "Tejas Cerámicas",
+  desc: "Teja árabe, mixta marrón, mixta roja, plana Havanna y envejecida. Desde 0,85€/ud. Stock permanente en Toledo.",
+  href: "/productos/tejas",
+};
+
+const products = [
+  {
+    img: "/images/aridos1.jpg",
+    alt: "Áridos y gravas para construcción en Toledo - Suministros Morcuende",
+    title: "Áridos y Desescombros",
+    desc: "Arena, grava y gravilla a granel o en big-bag. Entrega directa a obra.",
+    href: "/productos/aridos",
+  },
+  {
+    img: "/images/placas2.jpg",
+    alt: "Placas alveolares y forjados en Toledo - Suministros Morcuende",
+    title: "Placas Alveolares",
+    desc: "Elementos de forjado y placas estructurales. Suministro con camión grúa.",
+    href: "/productos/placas-alveolares",
+  },
+  {
+    img: "/images/Panel1.png",
+    alt: "Panel sándwich para cubiertas industriales en Toledo",
+    title: "Panel Sándwich",
+    desc: "Cubiertas industriales y ganaderas de alta eficiencia térmica y acústica.",
+    href: "/productos/panel-sandwich",
+  },
+  {
+    img: "/images/cubiertas1.png",
+    alt: "Cubiertas ganaderas e industriales en Toledo - Morcuende",
+    title: "Cubiertas Ganaderas",
+    desc: "Soluciones completas para naves ganaderas e industriales en Toledo.",
+    href: "/productos/cubiertas-ganaderas",
+  },
+  {
+    img: "/images/trasporte1.jpg",
+    alt: "Camión de transporte de materiales Suministros Morcuende Toledo",
+    title: "Transporte a Obra",
+    desc: "Camión grúa, tráiler y plataforma. Entrega directa a pie de obra en toda España.",
+    href: "/productos/transporte",
+  },
+];
+---
+
+<section class="products" aria-labelledby="products-title">
+  <div class="products-inner">
+
+    <!-- Cabecera -->
+    <header class="products-header">
+      <p class="products-eyebrow">Nuestros productos</p>
+      <h2 id="products-title" class="products-h2">
+        Todo lo que necesita para su obra
+      </h2>
+      <p class="products-sub">
+        Stock permanente en Toledo. Transporte propio a toda España.
+      </p>
+    </header>
+
+    <!-- Card destacada: Tejas Cerámicas -->
+    <article class="card card-featured">
+      <div class="card-img-wrap card-img-wrap--featured">
+        <img
+          src={featured.img}
+          alt={featured.alt}
+          class="card-img"
+          loading="eager"
+          decoding="async"
+          width="1200"
+          height="500"
+        />
+        <div class="card-img-overlay" aria-hidden="true"></div>
+      </div>
+      <div class="card-body card-body--featured">
+        <span class="card-badge">{featured.badge}</span>
+        <h3 class="card-title card-title--featured">{featured.title}</h3>
+        <p class="card-desc">{featured.desc}</p>
+        <hr class="card-divider" />
+        <a href={featured.href} class="card-link card-link--featured">
+          Ver producto <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </article>
+
+    <!-- Grid: 5 productos restantes -->
+    <div class="products-grid">
+      {products.map((p) => (
+        <article class="card">
+          <div class="card-img-wrap">
+            <img
+              src={p.img}
+              alt={p.alt}
+              class="card-img"
+              loading="lazy"
+              decoding="async"
+              width="600"
+              height="400"
+            />
+            <div class="card-img-overlay" aria-hidden="true"></div>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">{p.title}</h3>
+            <p class="card-desc">{p.desc}</p>
+            <hr class="card-divider" />
+            <a href={p.href} class="card-link">
+              Ver más <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ── Section ────────────────────────────────────────────────── */
+  .products {
+    background: #fff;
+    padding: 5rem 0;
+  }
+
+  .products-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* ── Header ─────────────────────────────────────────────────── */
+  .products-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .products-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #f97316;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .products-h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.25rem);
+    font-weight: 800;
+    color: #1e3a5f;
+    line-height: 1.2;
+    margin-bottom: 0.875rem;
+  }
+
+  .products-sub {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.65;
+  }
+
+  /* ── Card base ──────────────────────────────────────────────── */
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(30, 58, 95, 0.07);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card:hover {
+    box-shadow: 0 20px 48px rgba(30, 58, 95, 0.22);
+    transform: translateY(-4px);
+  }
+
+  /* ── Card destacada ─────────────────────────────────────────── */
+  .card-featured {
+    flex-direction: row;
+    margin-bottom: 1.75rem;
+    min-height: 18rem;
+  }
+
+  .card-img-wrap--featured {
+    width: 55%;
+    flex-shrink: 0;
+    height: auto;
+  }
+
+  .card-body--featured {
+    justify-content: center;
+    padding: 2.5rem;
+  }
+
+  .card-title--featured {
+    font-size: 1.5rem;
+  }
+
+  a.card-link--featured {
+    font-size: 1rem;
+    padding: 0.65rem 1.5rem;
+    background: #f97316;
+    color: #fff !important;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+    display: inline-block;
+  }
+
+  a.card-link--featured:hover {
+    background: #ea6c00;
+    text-decoration: none;
+  }
+
+  /* ── Grid 5 restantes ───────────────────────────────────────── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  /* ── Imagen ─────────────────────────────────────────────────── */
+  .card-img-wrap {
+    position: relative;
+    height: 13rem;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .card:hover .card-img {
+    transform: scale(1.05);
+  }
+
+  .card-img-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 95, 0);
+    transition: background 0.3s ease;
+  }
+
+  .card:hover .card-img-overlay {
+    background: rgba(30, 58, 95, 0.2);
+  }
+
+  /* ── Body ───────────────────────────────────────────────────── */
+  .card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-badge {
+    display: inline-block;
+    background: #f97316;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.75rem;
+    align-self: flex-start;
+  }
+
+  .card-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .card-desc {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.65;
+    flex: 1;
+  }
+
+  .card-divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 1rem 0 0.75rem;
+  }
+
+  .card-link {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #f97316;
+    text-decoration: none;
+    transition: text-decoration 0.15s ease;
+    align-self: flex-start;
+  }
+
+  .card-link:hover {
+    text-decoration: underline;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .products-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .card-featured {
+      flex-direction: column;
+    }
+
+    .card-img-wrap--featured {
+      width: 100%;
+      height: 16rem;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .products {
+      padding: 3.5rem 0;
+    }
+
+    .products-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .card-img-wrap--featured {
+      height: 13rem;
+    }
+
+    .card-body--featured {
+      padding: 1.5rem;
+    }
+  }
+</style>

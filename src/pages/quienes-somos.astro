@@ -1,0 +1,725 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const milestones = [
+  {
+    year: "1975",
+    title: "Los Orígenes",
+    text: "Florencio Morcuende Fernández funda la empresa con el nombre de Transportes Morcuende Sánchez en Menasalbas, al sur de la provincia de Toledo. La actividad combina la venta de materiales de construcción con el transporte de ganado, reflejando la economía de la comarca.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21"/></svg>`,
+  },
+  {
+    year: "1988",
+    title: "Segunda Generación",
+    text: "La empresa adopta el nombre de Luis Morcuende Sánchez, hijo del fundador, quien junto a su hermana Natividad forma parte del negocio familiar desde sus inicios, consolidando el relevo generacional.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>`,
+  },
+  {
+    year: "1995",
+    title: "Suministros Morcuende S.L.",
+    text: "La empresa adopta su nombre actual y se especializa definitivamente en el suministro de materiales de construcción, dejando atrás el transporte ganadero y apostando por el sector que mejor conocen.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.15v4.25c0 1.094-.787 2.036-1.872 2.18-2.087.277-4.216.42-6.378.42s-4.291-.143-6.378-.42c-1.085-.144-1.872-1.086-1.872-2.18v-4.25m16.5 0a2.18 2.18 0 0 0 .75-1.661V8.706c0-1.081-.768-2.015-1.837-2.175a48.114 48.114 0 0 0-3.413-.387m4.5 8.006c-.194.165-.42.295-.673.38A23.978 23.978 0 0 1 12 15.75c-2.648 0-5.195-.429-7.577-1.22a2.016 2.016 0 0 1-.673-.38m0 0A2.18 2.18 0 0 1 3 12.489V8.706c0-1.081.768-2.015 1.837-2.175a48.111 48.111 0 0 1 3.413-.387m7.5 0V5.25A2.25 2.25 0 0 0 13.5 3h-3a2.25 2.25 0 0 0-2.25 2.25v.894m7.5 0a48.667 48.667 0 0 0-7.5 0M12 12.75h.008v.008H12v-.008Z"/></svg>`,
+  },
+  {
+    year: "2004",
+    title: "Arquitectura y Expansión",
+    text: "Luis Morcuende hijo, Arquitecto Técnico, se incorpora a la empresa familiar. Su formación impulsa la actividad como empresa constructora, desarrollando proyectos a nivel local y provincial sin abandonar el suministro de materiales.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 3.741-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5"/></svg>`,
+  },
+  {
+    year: "2012",
+    title: "Salto Nacional",
+    text: "La empresa da el salto digital y comienza a comercializar sus productos cerámicos a nivel nacional. El servicio de transporte propio permite llevar tejas y materiales a cualquier punto de España, abriendo un mercado que va más allá de Castilla-La Mancha.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5a17.92 17.92 0 0 1-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-.778.099-1.533.284-2.253"/></svg>`,
+  },
+  {
+    year: "2025",
+    title: "Planta de Hormigón Propia",
+    text: "Suministros Morcuende amplía sus instalaciones con una planta de fabricación de hormigón en Menasalbas, respondiendo a la creciente demanda de la zona y reforzando su posición como proveedor integral de materiales de construcción.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l5.654-4.654m5.647-4.647 1.755-1.754a3 3 0 0 1 4.243 4.243l-1.754 1.754M11.42 15.17l-4.655 5.653"/></svg>`,
+  },
+  {
+    year: "HOY",
+    title: "50 Años de Confianza",
+    text: "Con todos los medios técnicos y humanos necesarios, Suministros Morcuende S.L. mantiene viva la esencia de empresa familiar que la vio nacer: cercanía, honestidad y un compromiso inquebrantable con la calidad en cada proyecto.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z"/></svg>`,
+    featured: true,
+  },
+];
+
+const valores = [
+  {
+    color: "#F97316",
+    title: "Empresa Familiar",
+    text: "Tres generaciones comprometidas con el mismo objetivo: ofrecer el mejor servicio y los mejores materiales a cada cliente.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z"/></svg>`,
+  },
+  {
+    color: "#2E75B6",
+    title: "Calidad Garantizada",
+    text: "Trabajamos únicamente con materiales certificados y proveedores de confianza, garantizando durabilidad en cada obra.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>`,
+  },
+  {
+    color: "#16a34a",
+    title: "Entrega en Toda España",
+    text: "Flota propia de vehículos para llevar sus materiales directamente a pie de obra, donde y cuando los necesite.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>`,
+  },
+];
+---
+
+<Layout
+  title="Quiénes Somos | Empresa Familiar de Materiales de Construcción en Toledo desde 1975"
+  description="Suministros Morcuende S.L., empresa familiar fundada en 1975 en Menasalbas, Toledo. Más de 50 años suministrando materiales de construcción con transporte propio a toda España."
+  keywords="empresa materiales construcción Toledo, suministros Toledo desde 1975, empresa familiar Toledo, Menasalbas Toledo construcción"
+>
+
+  <!-- ── SECCIÓN 1: Hero pequeño ──────────────────────────────── -->
+  <section class="page-hero" aria-label="Quiénes somos">
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="page-hero-content">
+      <h1 class="page-hero-h1">
+        Comprometidos con la solidez de su proyecto
+      </h1>
+      <p class="page-hero-sub">
+        Empresa familiar en Menasalbas, Toledo, desde 1975
+      </p>
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="bc-link">Inicio</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <span class="bc-current" aria-current="page">Quiénes Somos</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ── SECCIÓN 2: Introducción ──────────────────────────────── -->
+  <section class="intro" aria-label="Introducción">
+    <div class="intro-inner">
+      <p class="intro-text">
+        Suministros Morcuende S.L. es una empresa familiar con más de 50 años de
+        trayectoria en el sector de la construcción. Nacimos en Menasalbas, Toledo,
+        y hemos crecido junto a nuestros clientes, manteniéndoles siempre como
+        prioridad.
+      </p>
+      <div class="intro-pills">
+        <span class="pill">🏠 Empresa familiar</span>
+        <span class="pill">📍 Menasalbas, Toledo</span>
+        <span class="pill">⭐ Desde 1975</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECCIÓN 3: Timeline ──────────────────────────────────── -->
+  <section class="timeline-section" aria-labelledby="historia-title">
+    <div class="timeline-inner">
+      <header class="section-header">
+        <h2 id="historia-title" class="section-h2">Nuestra Historia</h2>
+        <p class="section-sub">Cinco décadas construyendo confianza</p>
+      </header>
+
+      <div class="timeline">
+        {milestones.map((m, i) => {
+          const isLeft = i % 2 === 0; /* impares (0,2,4,6) → tarjeta izquierda */
+          return (
+            <div class={`tl-item ${isLeft ? 'tl-left' : 'tl-right'} ${m.featured ? 'tl-featured' : ''} tl-fade`}>
+
+              {/* Columna izquierda */}
+              <div class="tl-col-left">
+                {isLeft && (
+                  <div class="tl-card">
+                    <div class="tl-icon" aria-hidden="true">
+                      <Fragment set:html={m.icon} />
+                    </div>
+                    <h3 class="tl-title">{m.title}</h3>
+                    <p class="tl-text">{m.text}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Columna central: línea + dot */}
+              <div class="tl-col-center">
+                <div class={`tl-dot ${m.featured ? 'tl-dot--featured' : ''}`}>
+                  <span class="tl-year">{m.year}</span>
+                </div>
+              </div>
+
+              {/* Columna derecha */}
+              <div class="tl-col-right">
+                {!isLeft && (
+                  <div class="tl-card">
+                    <div class="tl-icon" aria-hidden="true">
+                      <Fragment set:html={m.icon} />
+                    </div>
+                    <h3 class="tl-title">{m.title}</h3>
+                    <p class="tl-text">{m.text}</p>
+                  </div>
+                )}
+              </div>
+
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECCIÓN 4: Valores ────────────────────────────────────── -->
+  <section class="valores-section" aria-labelledby="valores-title">
+    <div class="valores-inner">
+      <header class="section-header">
+        <h2 id="valores-title" class="section-h2">Lo que nos define</h2>
+      </header>
+      <div class="valores-grid">
+        {valores.map((v) => (
+          <article class="valor-card" style={`--accent: ${v.color};`}>
+            <div class="valor-icon" style={`color: ${v.color};`}>
+              <Fragment set:html={v.icon} />
+            </div>
+            <h3 class="valor-title">{v.title}</h3>
+            <p class="valor-text">{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECCIÓN 5: CTA final ─────────────────────────────────── -->
+  <section class="cta-section" aria-labelledby="cta-qs-title">
+    <div class="cta-inner">
+      <h2 id="cta-qs-title" class="cta-h2">¿Hablamos sobre su proyecto?</h2>
+      <p class="cta-sub">
+        Cuéntenos qué necesita y le asesoramos sin compromiso
+      </p>
+      <div class="cta-buttons">
+        <a href="/contacto" class="cta-btn-primary">Contactar ahora</a>
+        <a href="/productos" class="cta-btn-outline">Ver nuestros productos</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ══ HERO ═══════════════════════════════════════════════════════ */
+  .page-hero {
+    position: relative;
+    height: 16rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/images/trasporte1.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  .page-hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 95, 0.75);
+  }
+
+  .page-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 1.5rem;
+  }
+
+  .page-hero-h1 {
+    font-size: clamp(1.4rem, 3.5vw, 2.1rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  .page-hero-sub {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 1rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .bc-link {
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .bc-link:hover { color: #f97316; }
+  .bc-sep { color: rgba(255,255,255,0.4); }
+  .bc-current { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  /* ══ INTRO ══════════════════════════════════════════════════════ */
+  .intro {
+    background: #fff;
+    padding: 4rem 0;
+  }
+
+  .intro-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .intro-text {
+    font-size: clamp(1rem, 1.5vw, 1.15rem);
+    color: #1e293b;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .intro-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: #f1f5f9;
+    color: #1e3a5f;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  /* ══ SECTION HEADER ══════════════════════════════════════════════ */
+  .section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-h2 {
+    font-size: clamp(1.6rem, 3vw, 2.1rem);
+    font-weight: 800;
+    color: #1e3a5f;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.6;
+  }
+
+  /* ══ TIMELINE ════════════════════════════════════════════════════ */
+  .timeline-section {
+    position: relative;
+    background-color: #f8fafc;
+    padding: 5rem 0;
+    isolation: isolate;
+  }
+
+  /* Patrón de puntos como pseudo-elemento para no afectar al contenido */
+  .timeline-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(#2e75b6 1px, transparent 1px);
+    background-size: 30px 30px;
+    opacity: 0.07;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .timeline-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Línea vertical continua */
+  .timeline {
+    position: relative;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: #2e75b6;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  /* ── Cada hito: 3 columnas ── */
+  .tl-item {
+    display: grid;
+    grid-template-columns: 1fr 4rem 1fr;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .tl-item:last-child {
+    margin-bottom: 0;
+  }
+
+  /* ── Columna central (dot) ── */
+  .tl-col-center {
+    display: flex;
+    justify-content: center;
+    padding-top: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── Dot ── */
+  .tl-dot {
+    width: 3.5rem;
+    height: 3.5rem;
+    border-radius: 50%;
+    background: #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px #f8fafc, 0 0 0 7px #2e75b6;
+    flex-shrink: 0;
+  }
+
+  .tl-dot--featured {
+    background: #f97316;
+    box-shadow: 0 0 0 4px #f8fafc, 0 0 0 7px #f97316;
+  }
+
+  .tl-year {
+    font-size: 0.58rem;
+    font-weight: 800;
+    color: #fff;
+    text-align: center;
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── Columnas izq/dcha ── */
+  .tl-col-left,
+  .tl-col-right {
+    padding-top: 0.75rem;
+    min-height: 1rem;
+  }
+
+  .tl-col-left {
+    padding-right: 1.25rem;
+  }
+
+  .tl-col-right {
+    padding-left: 1.25rem;
+  }
+
+  /* ── Tarjeta ── */
+  .tl-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 3px 14px rgba(30, 58, 95, 0.09);
+    border: 1px solid #e2e8f0;
+  }
+
+  /* Borde izquierdo naranja para hitos impares (tl-left) */
+  .tl-left .tl-card {
+    border-left: 4px solid #f97316;
+  }
+
+  /* Borde derecho azul para hitos pares (tl-right) */
+  .tl-right .tl-card {
+    border-right: 4px solid #2e75b6;
+  }
+
+  /* Tarjeta destacada (HOY) */
+  .tl-featured .tl-card {
+    border-left: 4px solid #f97316;
+    box-shadow: 0 6px 24px rgba(249, 115, 22, 0.18);
+  }
+
+  /* ── Icono SVG en la tarjeta ── */
+  .tl-icon {
+    width: 1.75rem;
+    height: 1.75rem;
+    color: #f97316;
+    margin-bottom: 0.75rem;
+  }
+
+  .tl-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .tl-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 0.4rem;
+    line-height: 1.3;
+  }
+
+  .tl-text {
+    font-size: 0.85rem;
+    color: #64748b;
+    line-height: 1.65;
+  }
+
+  /* ══ ANIMACIÓN SCROLL ════════════════════════════════════════════ */
+  .tl-fade {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  /* Tarjetas de la izquierda: entran desde la izquierda */
+  .tl-left.tl-fade {
+    transform: translateX(-40px);
+  }
+
+  /* Tarjetas de la derecha: entran desde la derecha */
+  .tl-right.tl-fade {
+    transform: translateX(40px);
+  }
+
+  .tl-fade.tl-visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* ══ VALORES ═════════════════════════════════════════════════════ */
+  .valores-section {
+    background: #fff;
+    padding: 5rem 0;
+  }
+
+  .valores-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .valores-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.75rem;
+  }
+
+  .valor-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 10px rgba(30, 58, 95, 0.06);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .valor-card:hover {
+    box-shadow: 0 10px 28px rgba(30, 58, 95, 0.12);
+    transform: translateY(-3px);
+  }
+
+  .valor-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .valor-icon :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+
+  .valor-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 0.6rem;
+  }
+
+  .valor-text {
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.7;
+  }
+
+  /* ══ CTA FINAL ═══════════════════════════════════════════════════ */
+  .cta-section {
+    background: #1e3a5f;
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .cta-h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .cta-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: #f97316;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .cta-btn-primary:hover {
+    background: #ea6c00;
+    transform: translateY(-2px);
+  }
+
+  .cta-btn-outline {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .cta-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* ══ RESPONSIVE ══════════════════════════════════════════════════ */
+
+  /* Tablet / Móvil: línea a la izquierda, tarjetas a la derecha */
+  @media (max-width: 767px) {
+    .timeline::before {
+      left: 2.25rem;
+      transform: none;
+    }
+
+    /* Grid de 2 columnas: [dot] [tarjeta] */
+    .tl-item {
+      grid-template-columns: 3.5rem 1fr;
+      grid-template-rows: auto;
+    }
+
+    /* Dot siempre en col 1 */
+    .tl-col-center {
+      grid-column: 1;
+      grid-row: 1;
+      padding-top: 1rem;
+      justify-content: center;
+    }
+
+    /* Ambas columnas de contenido van a col 2, fila 1 */
+    .tl-col-left,
+    .tl-col-right {
+      grid-column: 2;
+      grid-row: 1;
+      padding-left: 1.25rem;
+      padding-right: 0;
+      display: block;
+    }
+
+    /* Forzar borde izquierdo naranja en todas las tarjetas móvil */
+    .tl-left .tl-card,
+    .tl-right .tl-card {
+      border-left: 4px solid #f97316;
+      border-right: none;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .valores-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    .timeline-section,
+    .valores-section {
+      padding: 3.5rem 0;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cta-btn-primary,
+    .cta-btn-outline {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>
+
+<script>
+  // ── IntersectionObserver: fadeIn con translateX escalonado ─────
+  const items = document.querySelectorAll<HTMLElement>('.tl-fade');
+
+  // Asignar delay escalonado a cada tarjeta
+  items.forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+  });
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('tl-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+    );
+
+    items.forEach((el) => observer.observe(el));
+  } else {
+    items.forEach((el) => {
+      el.style.transitionDelay = '0s';
+      el.classList.add('tl-visible');
+    });
+  }
+</script>

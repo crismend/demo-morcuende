@@ -1,0 +1,716 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const fotos = [
+  { src: "/images/trabajos/t1.avif",  alt: "Dos camiones grúa Morcuende descargando placas alveolares en obra Toledo",          categoria: "placas" },
+  { src: "/images/trabajos/t2.avif",  alt: "Camión grúa IVECO Morcuende elevando placa alveolar en obra Toledo",                categoria: "placas" },
+  { src: "/images/trabajos/t3.jpg",   alt: "Camión DAF Morcuende cargado de materiales en almacén Toledo",                      categoria: "transporte" },
+  { src: "/images/trabajos/t4.jpg",   alt: "Descarga de tejas cerámicas con pala cargadora en obra Toledo",                     categoria: "tejas" },
+  { src: "/images/trabajos/t5.avif",  alt: "Camión grúa Morcuende con vigas y material de forjado Toledo",                      categoria: "placas" },
+  { src: "/images/trabajos/t6.avif",  alt: "Camión grúa DAF Morcuende elevando placa alveolar sobre edificio Toledo",           categoria: "placas" },
+  { src: "/images/trabajos/t7.jpg",   alt: "Camión grúa Morcuende en obra de construcción circular Toledo",                     categoria: "obra" },
+  { src: "/images/trabajos/t8.jpg",   alt: "Camión grúa Morcuende entregando tejas cerámicas en vivienda Toledo",               categoria: "tejas" },
+  { src: "/images/trabajos/t9.avif",  alt: "Suministro de materiales de construcción en obra Toledo",                           categoria: "obra" },
+  { src: "/images/trabajos/t10.avif", alt: "Transporte de materiales con camión Morcuende Toledo",                              categoria: "transporte" },
+  { src: "/images/trabajos/t11.avif", alt: "Obra de construcción suministrada por Morcuende Toledo",                            categoria: "obra" },
+  { src: "/images/trabajos/t12.avif", alt: "Entrega de materiales de construcción Toledo",                                      categoria: "transporte" },
+  { src: "/images/trabajos/t13.jpg",  alt: "Suministro de tejas y materiales cerámicos Toledo",                                 categoria: "tejas" },
+  { src: "/images/trabajos/t14.avif", alt: "Camión grúa en obra de rehabilitación Toledo",                                      categoria: "obra" },
+  { src: "/images/trabajos/t15.jpg",  alt: "Transporte de placas alveolares con camión grúa Toledo",                            categoria: "placas" },
+  { src: "/images/trabajos/t16.jpg",  alt: "Suministro de materiales para construcción en Toledo",                              categoria: "obra" },
+  { src: "/images/trabajos/t17.jpg",  alt: "Entrega de materiales Morcuende en obra Toledo España",                             categoria: "transporte" },
+];
+
+const categoriaLabels: Record<string, string> = {
+  placas:     "Placas Alveolares",
+  transporte: "Transporte",
+  tejas:      "Tejas",
+  obra:       "Obra",
+};
+
+const filtros = [
+  { key: "todos",     label: "Todos" },
+  { key: "transporte", label: "Transporte" },
+  { key: "placas",    label: "Placas Alveolares" },
+  { key: "tejas",     label: "Tejas" },
+  { key: "obra",      label: "Obra" },
+];
+---
+
+<Layout
+  title="Trabajos Realizados | Suministros Morcuende Toledo"
+  description="Galería de trabajos realizados por Suministros Morcuende: suministro de tejas, placas alveolares, áridos y transporte con camión grúa en Toledo y toda España."
+  keywords="trabajos construcción Toledo, suministro placas alveolares Toledo, transporte materiales obra Toledo, camión grúa Toledo"
+>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Trabajos realizados">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="bc-link">Inicio</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <span class="bc-current" aria-current="page">Trabajos</span>
+      </nav>
+      <h1 class="hero-h1">Nuestros Trabajos Realizados</h1>
+      <p class="hero-sub">
+        Más de 50 años suministrando materiales a pie de obra en toda España
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">🏗️ Placas Alveolares</span>
+        <span class="hero-badge">🧱 Tejas y Materiales</span>
+        <span class="hero-badge">🚛 Transporte a Obra</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FILTROS ───────────────────────────────────────────────── -->
+  <section class="filters-section" aria-label="Filtrar trabajos">
+    <div class="filters-inner">
+      {filtros.map((f) => (
+        <button
+          class={`filter-btn${f.key === 'todos' ? ' filter-btn--active' : ''}`}
+          data-filter={f.key}
+          aria-pressed={f.key === 'todos' ? 'true' : 'false'}
+        >
+          {f.label}
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── GALERÍA MASONRY ───────────────────────────────────────── -->
+  <section class="gallery-section" aria-label="Galería de trabajos" id="gallery">
+    <div class="masonry">
+      {fotos.map((f, i) => (
+        <div
+          class="masonry-item"
+          data-categoria={f.categoria}
+          data-index={i}
+          role="button"
+          tabindex="0"
+          aria-label={`Ver foto: ${f.alt}`}
+        >
+          <img
+            src={f.src}
+            alt={f.alt}
+            class="masonry-img"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="masonry-overlay" aria-hidden="true">
+            <svg class="overlay-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6"/>
+            </svg>
+            <span class="masonry-cat">{categoriaLabels[f.categoria]}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- ── STATS BAR ─────────────────────────────────────────────── -->
+  <section class="stats-bar" aria-label="Estadísticas">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-number">+500</span>
+        <span class="stat-label">Entregas realizadas</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-number">17</span>
+        <span class="stat-label">Fotos de trabajos reales</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-number">Toledo</span>
+        <span class="stat-label">Base de operaciones</span>
+      </div>
+      <div class="stat-divider" aria-hidden="true"></div>
+      <div class="stat-item">
+        <span class="stat-number">España</span>
+        <span class="stat-label">Cobertura de transporte</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ─────────────────────────────────────────────── -->
+  <section class="cta-section" aria-labelledby="cta-title">
+    <div class="cta-inner">
+      <h2 id="cta-title" class="cta-h2">¿Quiere que trabajemos juntos?</h2>
+      <p class="cta-sub">Cuéntenos su proyecto y le preparamos un presupuesto sin compromiso</p>
+      <div class="cta-buttons">
+        <a href="/contacto" class="btn-primary">Solicitar presupuesto</a>
+        <a href="/productos" class="btn-outline-blue">Ver nuestros productos</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── LIGHTBOX ──────────────────────────────────────────────── -->
+  <div id="lightbox" class="lightbox" aria-modal="true" role="dialog" aria-label="Visor de imágenes" hidden>
+    <div class="lb-overlay" id="lb-overlay"></div>
+    <button class="lb-close" id="lb-close" aria-label="Cerrar">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <button class="lb-arrow lb-arrow--prev" id="lb-prev" aria-label="Anterior">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5"/>
+      </svg>
+    </button>
+    <div class="lb-img-wrap">
+      <img id="lb-img" src="" alt="" class="lb-img" />
+    </div>
+    <button class="lb-arrow lb-arrow--next" id="lb-next" aria-label="Siguiente">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5"/>
+      </svg>
+    </button>
+    <p class="lb-caption" id="lb-caption"></p>
+  </div>
+
+</Layout>
+
+<style>
+  /* ── Hero ───────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    height: 16rem;
+    display: flex;
+    align-items: center;
+    background-color: #1e3a5f;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+
+  .breadcrumb { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; margin-bottom: 1rem; }
+  .bc-link { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+  .bc-link:hover { color: #f97316; }
+  .bc-sep { color: rgba(255,255,255,0.35); }
+  .bc-current { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  .hero-h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-sub {
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.6;
+    margin-bottom: 1.1rem;
+  }
+
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.85rem;
+    border: 1.5px solid rgba(255,255,255,0.55);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* ── Filtros ────────────────────────────────────────────────── */
+  .filters-section {
+    background: #fff;
+    padding: 1.75rem 0;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .filters-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    justify-content: center;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1.5px solid #e2e8f0;
+    color: #64748b;
+    background: #fff;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: #2e75b6;
+    color: #2e75b6;
+  }
+
+  .filter-btn--active {
+    background: #1e3a5f;
+    border-color: #1e3a5f;
+    color: #fff;
+  }
+
+  .filter-btn--active:hover {
+    background: #2e75b6;
+    border-color: #2e75b6;
+    color: #fff;
+  }
+
+  /* ── Galería Masonry ────────────────────────────────────────── */
+  .gallery-section {
+    background: #f8fafc;
+    padding: 2rem 1rem;
+  }
+
+  .masonry {
+    column-count: 4;
+    column-gap: 6px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .masonry-item {
+    position: relative;
+    break-inside: avoid;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    display: block;
+    line-height: 0; /* elimina el hueco inline bajo la imagen */
+  }
+
+  .masonry-img {
+    width: 100%;
+    height: auto;
+    display: block;
+    vertical-align: bottom; /* evita artefactos de línea base */
+    border-radius: 8px;
+    transition: transform 0.3s ease;
+  }
+
+  .masonry-item:hover .masonry-img {
+    transform: scale(1.05);
+  }
+
+  .masonry-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 95, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 8px;
+  }
+
+  .masonry-item:hover .masonry-overlay {
+    opacity: 1;
+  }
+
+  .overlay-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #fff;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+  }
+
+  .masonry-cat {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.70);
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 0.35rem 0.5rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transform: translateY(100%);
+    transition: transform 0.25s ease;
+    line-height: 1.4;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .masonry-item:hover .masonry-cat {
+    transform: translateY(0);
+  }
+
+  /* Ocultar fotos filtradas */
+  .masonry-item--hidden {
+    display: none;
+  }
+
+  /* Fade al filtrar */
+  .masonry-item {
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+  }
+
+  /* ── Stats bar ──────────────────────────────────────────────── */
+  .stats-bar {
+    background: #1e3a5f;
+    padding: 2rem 0;
+  }
+
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 0;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    gap: 0.25rem;
+  }
+
+  .stat-number {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 500;
+  }
+
+  .stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* ── CTA ────────────────────────────────────────────────────── */
+  .cta-section {
+    background: #fff;
+    padding: 4rem 0;
+    text-align: center;
+  }
+
+  .cta-inner {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .cta-h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #1e3a5f;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    background: #f97316;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-primary:hover { background: #ea6c00; transform: translateY(-2px); }
+
+  .btn-outline-blue {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: #1e3a5f;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    border: 2px solid #1e3a5f;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-outline-blue:hover {
+    background: #1e3a5f;
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* ── Lightbox ───────────────────────────────────────────────── */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lightbox[hidden] { display: none; }
+
+  .lb-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    cursor: pointer;
+  }
+
+  .lb-img-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 90vw;
+    max-height: 90vh;
+  }
+
+  .lb-img {
+    max-width: 90vw;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: 6px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    display: block;
+  }
+
+  .lb-close {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+
+  .lb-close:hover { background: rgba(255,255,255,0.25); }
+  .lb-close svg { width: 1.2rem; height: 1.2rem; }
+
+  .lb-arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 3rem;
+    height: 3rem;
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.35);
+    border-radius: 50%;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s ease;
+  }
+
+  .lb-arrow:hover { background: rgba(255,255,255,0.25); }
+  .lb-arrow svg { width: 1.3rem; height: 1.3rem; }
+
+  .lb-arrow--prev { left: 1.25rem; }
+  .lb-arrow--next { right: 1.25rem; }
+
+  .lb-caption {
+    position: fixed;
+    bottom: 1.25rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 2;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    max-width: 600px;
+    padding: 0 1rem;
+    line-height: 1.4;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 1199px) {
+    .masonry { column-count: 3; }
+  }
+
+  @media (max-width: 767px) {
+    .masonry { column-count: 2; }
+    .stats-inner { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .stat-divider { display: none; }
+    .lb-arrow--prev { left: 0.5rem; }
+    .lb-arrow--next { right: 0.5rem; }
+  }
+
+  @media (max-width: 479px) {
+    .hero { height: auto; min-height: 14rem; padding: 3rem 0; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .btn-primary, .btn-outline-blue { width: 100%; justify-content: center; }
+  }
+</style>
+
+<script>
+  // ── Datos de fotos para el lightbox ──────────────────────────
+  const items = document.querySelectorAll<HTMLElement>('.masonry-item');
+  const visibleItems = (): HTMLElement[] =>
+    Array.from(items).filter(el => !el.classList.contains('masonry-item--hidden'));
+
+  // ── FILTROS ──────────────────────────────────────────────────
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.filter!;
+
+      // Actualizar estado activo
+      filterBtns.forEach(b => {
+        b.classList.remove('filter-btn--active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.classList.add('filter-btn--active');
+      btn.setAttribute('aria-pressed', 'true');
+
+      // Mostrar / ocultar fotos
+      items.forEach(item => {
+        if (key === 'todos' || item.dataset.categoria === key) {
+          item.classList.remove('masonry-item--hidden');
+        } else {
+          item.classList.add('masonry-item--hidden');
+        }
+      });
+    });
+  });
+
+  // ── LIGHTBOX ─────────────────────────────────────────────────
+  const lightbox  = document.getElementById('lightbox') as HTMLElement;
+  const lbImg     = document.getElementById('lb-img') as HTMLImageElement;
+  const lbCaption = document.getElementById('lb-caption') as HTMLElement;
+  const lbOverlay = document.getElementById('lb-overlay') as HTMLElement;
+  const lbClose   = document.getElementById('lb-close') as HTMLElement;
+  const lbPrev    = document.getElementById('lb-prev') as HTMLElement;
+  const lbNext    = document.getElementById('lb-next') as HTMLElement;
+
+  let currentIndex = 0;
+
+  function openLightbox(index: number) {
+    const visible = visibleItems();
+    if (!visible.length) return;
+    currentIndex = index;
+    const item = visible[currentIndex];
+    const img = item.querySelector('img')!;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = img.alt;
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.hidden = true;
+    lbImg.src = '';
+    document.body.style.overflow = '';
+  }
+
+  function navigate(dir: 1 | -1) {
+    const visible = visibleItems();
+    currentIndex = (currentIndex + dir + visible.length) % visible.length;
+    const item = visible[currentIndex];
+    const img = item.querySelector('img')!;
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = img.alt;
+  }
+
+  // Abrir al clicar foto
+  items.forEach((item, i) => {
+    item.addEventListener('click', () => {
+      const visible = visibleItems();
+      const visibleIndex = visible.indexOf(item);
+      if (visibleIndex !== -1) openLightbox(visibleIndex);
+    });
+    item.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        const visible = visibleItems();
+        const visibleIndex = visible.indexOf(item);
+        if (visibleIndex !== -1) openLightbox(visibleIndex);
+      }
+    });
+  });
+
+  // Cerrar
+  lbClose.addEventListener('click', closeLightbox);
+  lbOverlay.addEventListener('click', closeLightbox);
+
+  // Flechas
+  lbPrev.addEventListener('click', () => navigate(-1));
+  lbNext.addEventListener('click', () => navigate(1));
+
+  // Teclado
+  document.addEventListener('keydown', (e: KeyboardEvent) => {
+    if (lightbox.hidden) return;
+    if (e.key === 'Escape')      closeLightbox();
+    if (e.key === 'ArrowLeft')   navigate(-1);
+    if (e.key === 'ArrowRight')  navigate(1);
+  });
+</script>

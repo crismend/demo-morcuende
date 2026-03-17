@@ -1,0 +1,235 @@
+---
+const zones = [
+  { label: "Toledo y provincia", note: "Servicio directo" },
+  { label: "Ciudad Real", note: "Servicio directo" },
+  { label: "Cuenca", note: "Servicio directo" },
+  { label: "Madrid", note: "Servicio directo" },
+  { label: "Albacete", note: "Bajo pedido" },
+  { label: "Resto de España", note: "Transporte propio" },
+];
+---
+
+<section class="coverage" aria-labelledby="coverage-title">
+  <div class="coverage-inner">
+
+    <!-- Mapa -->
+    <div class="map-col">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12441.73!2d-4.2547!3d39.5697!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd6b3b72d22a8201%3A0x9bbff8c79c05b93d!2sMenasalbas%2C%20Toledo!5e0!3m2!1ses!2ses!4v1700000000000"
+        width="100%"
+        height="450"
+        style="border:0; border-radius:12px; display:block;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Suministros Morcuende en Menasalbas Toledo"
+      ></iframe>
+    </div>
+
+    <!-- Info -->
+    <div class="info-col">
+      <p class="info-eyebrow">Zona de servicio</p>
+      <h2 id="coverage-title" class="info-h2">
+        Servicio en Toledo y toda España
+      </h2>
+      <p class="info-desc">
+        Nuestra base está en Menasalbas, Toledo. Servicio directo con flota propia
+        en toda Castilla-La Mancha y transporte a cualquier punto de España.
+      </p>
+
+      <!-- Zonas -->
+      <ul class="zones-list">
+        {zones.map((z) => (
+          <li class="zone-item">
+            <span class="zone-check" aria-hidden="true">✓</span>
+            <span class="zone-label">{z.label}</span>
+            <span class="zone-note">— {z.note}</span>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Contacto -->
+      <ul class="contact-list">
+        <li>
+          <span aria-hidden="true">📍</span>
+          Travesía Arenal, 6 — Menasalbas, Toledo
+        </li>
+        <li>
+          <span aria-hidden="true">📞</span>
+          <a href="tel:+34925407271" class="contact-link">925 40 72 71</a>
+        </li>
+        <li>
+          <span aria-hidden="true">📱</span>
+          <a href="https://wa.me/34670688999" target="_blank" rel="noopener noreferrer" class="contact-link">
+            670 68 89 99
+          </a>
+        </li>
+      </ul>
+
+      <a
+        href="https://maps.google.com/?q=Menasalbas,Toledo"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-map"
+      >
+        📍 Cómo llegar
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ── Section ────────────────────────────────────────────────── */
+  .coverage {
+    background: #f8fafc;
+    padding: 5rem 0;
+  }
+
+  .coverage-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  /* ── Mapa ───────────────────────────────────────────────────── */
+  .map-col {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(30, 58, 95, 0.1);
+  }
+
+  /* ── Info ───────────────────────────────────────────────────── */
+  .info-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #f97316;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.75rem;
+  }
+
+  .info-h2 {
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    color: #1e3a5f;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .info-desc {
+    font-size: 0.9rem;
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── Zonas ──────────────────────────────────────────────────── */
+  .zones-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+
+  .zone-item {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    font-size: 0.875rem;
+  }
+
+  .zone-check {
+    color: #f97316;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .zone-label {
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .zone-note {
+    color: #64748b;
+    font-size: 0.825rem;
+  }
+
+  /* ── Contacto ───────────────────────────────────────────────── */
+  .contact-list {
+    list-style: none;
+    margin: 0 0 1.75rem;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    font-size: 0.875rem;
+    color: #475569;
+    border-top: 1px solid #e2e8f0;
+    padding-top: 1.25rem;
+  }
+
+  .contact-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .contact-link {
+    color: #475569;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .contact-link:hover {
+    color: #f97316;
+  }
+
+  /* ── Botón ──────────────────────────────────────────────────── */
+  .btn-map {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: #f97316;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-map:hover {
+    background: #ea6c00;
+    transform: translateY(-2px);
+  }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .coverage-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .map-col iframe {
+      height: 350px;
+    }
+  }
+
+  @media (max-width: 599px) {
+    .coverage {
+      padding: 3.5rem 0;
+    }
+
+    .map-col iframe {
+      height: 280px;
+    }
+  }
+</style>

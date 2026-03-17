@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+/* ─── CSS Variables ──────────────────────────────────────────── */
+:root {
+  --color-primary:   #1E3A5F;
+  --color-secondary: #2E75B6;
+  --color-accent:    #F97316;
+  --color-bg:        #F8FAFC;
+  --color-text:      #1E293B;
+}
+
+/* ─── Basic Reset ────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+  font: inherit;
+}

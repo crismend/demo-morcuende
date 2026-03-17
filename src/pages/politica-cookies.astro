@@ -1,0 +1,212 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Política de Cookies | Suministros Morcuende"
+  description="Política de cookies de Suministros Morcuende S.L."
+  keywords="política cookies Suministros Morcuende"
+>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Política de cookies">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-content">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="bc-link">Inicio</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <span class="bc-current" aria-current="page">Política de Cookies</span>
+      </nav>
+      <h1 class="hero-h1">Política de Cookies</h1>
+    </div>
+  </section>
+
+  <!-- ── CONTENIDO ─────────────────────────────────────────────── -->
+  <section class="content-section">
+    <div class="content-inner">
+
+      <div class="block">
+        <h2 class="block-h2">¿Qué son las cookies?</h2>
+        <p class="block-p">
+          Las cookies son pequeños archivos de texto que se almacenan en su dispositivo
+          cuando visita un sitio web. Permiten que el sitio recuerde sus preferencias
+          y mejore su experiencia de navegación.
+        </p>
+      </div>
+
+      <div class="block">
+        <h2 class="block-h2">Cookies que utilizamos</h2>
+        <ul class="cookie-list">
+          <li class="cookie-item">
+            <span class="cookie-name">Cookies técnicas</span>
+            <span class="cookie-desc">Necesarias para el funcionamiento del sitio web. No requieren consentimiento.</span>
+          </li>
+          <li class="cookie-item">
+            <span class="cookie-name">Cookies analíticas</span>
+            <span class="cookie-desc">Google Analytics para medir el tráfico y el comportamiento de los usuarios (si se activa).</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <h2 class="block-h2">¿Cómo desactivar las cookies?</h2>
+        <p class="block-p">
+          Puede configurar su navegador para rechazar todas las cookies o para que le
+          avise cuando se envía una cookie. Tenga en cuenta que si desactiva las cookies,
+          algunas funciones del sitio podrían no funcionar correctamente.
+        </p>
+      </div>
+
+      <div class="block">
+        <h2 class="block-h2">Más información</h2>
+        <p class="block-p">
+          Para más información puede contactarnos en{' '}
+          <a href="mailto:suministrosmorcuende@gmail.com" class="inline-link">
+            suministrosmorcuende@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <a href="/" class="back-link">← Volver al inicio</a>
+
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  .hero {
+    position: relative;
+    height: 10rem;
+    display: flex;
+    align-items: center;
+    background-color: #1e3a5f;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+
+  .breadcrumb { display: flex; align-items: center; gap: 0.4rem; font-size: 0.78rem; margin-bottom: 0.75rem; }
+  .bc-link { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+  .bc-link:hover { color: #f97316; }
+  .bc-sep { color: rgba(255,255,255,0.35); }
+  .bc-current { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  .hero-h1 {
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  /* ── Content ────────────────────────────────────────────────── */
+  .content-section {
+    background: #fff;
+    padding: 3.5rem 0 4rem;
+  }
+
+  .content-inner {
+    max-width: 48rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .block {
+    margin-bottom: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .block:last-of-type {
+    border-bottom: none;
+  }
+
+  .block-h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1e3a5f;
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.5rem;
+    border-left: 3px solid #f97316;
+    padding-left: 0.75rem;
+  }
+
+  .block-p {
+    font-size: 0.95rem;
+    color: #475569;
+    line-height: 1.8;
+  }
+
+  /* ── Cookie list ────────────────────────────────────────────── */
+  .cookie-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .cookie-item {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 0.5rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    padding: 0.75rem;
+    background: #f8fafc;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .cookie-name {
+    font-weight: 600;
+    color: #1e3a5f;
+  }
+
+  .cookie-desc {
+    color: #475569;
+  }
+
+  .inline-link {
+    color: #2e75b6;
+    text-decoration: none;
+  }
+
+  .inline-link:hover {
+    color: #f97316;
+    text-decoration: underline;
+  }
+
+  /* ── Back link ──────────────────────────────────────────────── */
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #2e75b6;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .back-link:hover { color: #f97316; }
+
+  @media (max-width: 479px) {
+    .cookie-item { grid-template-columns: 1fr; }
+  }
+</style>

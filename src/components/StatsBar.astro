@@ -1,0 +1,96 @@
+---
+const stats = [
+  { number: "1975",   label: "Fundada en Toledo" },
+  { number: "50+",    label: "Años de experiencia" },
+  { number: "+1.000", label: "Obras suministradas" },
+  { number: "España", label: "Cobertura nacional" },
+];
+---
+
+<section class="statsbar" aria-label="Cifras clave">
+  <div class="statsbar-inner">
+    {stats.map((s, i) => (
+      <div class="stat" role="figure">
+        <span class="stat-number">{s.number}</span>
+        <span class="stat-label">{s.label}</span>
+        {i < stats.length - 1 && (
+          <span class="stat-divider" aria-hidden="true"></span>
+        )}
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .statsbar {
+    background: #1e3a5f;
+    padding: 2rem 0;
+  }
+
+  .statsbar-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .stat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0.5rem 1rem;
+  }
+
+  .stat-divider {
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .stat-number {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #f97316;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .statsbar-inner {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem 0;
+    }
+
+    /* dividers solo en columna 1 (vertical entre col 1 y 2) */
+    .stat:nth-child(1) .stat-divider,
+    .stat:nth-child(3) .stat-divider {
+      display: block;
+    }
+
+    .stat:nth-child(2) .stat-divider {
+      display: none;
+    }
+
+    /* separador horizontal entre filas */
+    .stat:nth-child(3),
+    .stat:nth-child(4) {
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 1.25rem;
+    }
+  }
+</style>

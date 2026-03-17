@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://suministrosmorcuende.com/sitemap-index.xml
+
+# Bloquear carpetas innecesarias
+Disallow: /node_modules/
+Disallow: /.astro/

@@ -1,0 +1,105 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  keywords: string;
+  canonicalURL?: string;
+}
+
+const {
+  title,
+  description,
+  keywords,
+  canonicalURL = Astro.url.href,
+} = Astro.props;
+
+const schemaOrgLocalBusiness = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Suministros Morcuende S.L.",
+  description:
+    "Especialistas en tejas, áridos y materiales de construcción en Toledo",
+  url: "https://suministrosmorcuende.com",
+  telephone: "+34925407271",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Travesía Arenal, 6",
+    addressLocality: "Menasalbas",
+    postalCode: "45128",
+    addressRegion: "Toledo",
+    addressCountry: "ES",
+  },
+  geo: {
+    "@type": "GeoCoordinates",
+    latitude: 39.5697,
+    longitude: -4.2547,
+  },
+  openingHours: "Mo-Fr 08:00-18:00",
+  areaServed: "Toledo, Castilla-La Mancha, España",
+};
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Suministros Morcuende S.L.">
+    <meta name="geo.region" content="ES-TO">
+    <meta name="geo.placename" content="Menasalbas, Toledo">
+    <meta name="geo.position" content="39.5697;-4.2547">
+    <meta name="ICBM" content="39.5697, -4.2547">
+    <!-- Descomentar y poner el código real de Google Search Console cuando se active -->
+    <!-- <meta name="google-site-verification" content="TU_CODIGO_AQUI" /> -->
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Suministros Morcuende" />
+
+    <meta name="theme-color" content="#1E3A5F" />
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Schema.org LocalBusiness -->
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(schemaOrgLocalBusiness)}
+    />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body class="flex flex-col min-h-screen">
+    <Header />
+    <div class="flex-1">
+      <slot />
+    </div>
+    <Footer />
+  </body>
+</html>

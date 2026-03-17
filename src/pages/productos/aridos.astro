@@ -1,0 +1,579 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const productos = [
+  {
+    img: "/images/aridos2.jpg",
+    badge: "Más vendida", badgeColor: "orange",
+    title: "Arena de Río y Arena de Miga",
+    desc: "Arena fina seleccionada para morteros, enlucidos y trabajos de albañilería. Disponible a granel y en big-bag.",
+    specs: ["A granel", "Big-bag", "Entrega inmediata"],
+    precio: "Consultar precio",
+  },
+  {
+    img: "/images/aridos1.jpg",
+    badge: "Alta demanda", badgeColor: "blue",
+    title: "Grava y Gravilla",
+    desc: "Grava y gravilla seleccionada para hormigones, drenajes y rellenos. Máxima pureza y homogeneidad.",
+    specs: ["A granel", "Big-bag", "Varios tamaños"],
+    precio: "Consultar precio",
+  },
+  {
+    img: "/images/aridos2.jpg",
+    badge: "Decorativa", badgeColor: "green",
+    title: "Piedra Decorativa de Jardín",
+    desc: "Piedra decorativa para jardines, caminos y zonas exteriores. Varios colores y granulometrías disponibles.",
+    specs: ["Big-bag", "Varios colores"],
+    precio: "Consultar precio",
+  },
+];
+
+const features = [
+  {
+    title: "Entrega directa a obra",
+    text: "Suministro con camión basculante directamente donde lo necesite.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 0 0-10.026 0 1.106 1.106 0 0 0-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>`,
+  },
+  {
+    title: "A granel y big-bag",
+    text: "Formato adaptado a su obra, desde grandes volúmenes hasta pequeñas cantidades.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z"/></svg>`,
+  },
+  {
+    title: "Respuesta en 24h",
+    text: "Presupuesto personalizado en menos de 24 horas laborables.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>`,
+  },
+  {
+    title: "Precios competitivos",
+    text: "Sin intermediarios, precio directo desde nuestras instalaciones en Menasalbas.",
+    icon: `<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="M6 6h.008v.008H6V6Z"/></svg>`,
+  },
+];
+---
+
+<Layout
+  title="Áridos y Desescombros en Toledo | Suministros Morcuende"
+  description="Venta de áridos en Toledo: arena de río, arena de miga, grava y gravilla a granel y en big-bag. Transporte con camión propio a obra."
+  keywords="áridos Toledo, arena río Toledo, grava Toledo, gravilla Toledo, áridos Menasalbas, desescombros Toledo, áridos big-bag Toledo"
+>
+
+  <!-- ── HERO ──────────────────────────────────────────────────── -->
+  <section class="hero" aria-label="Áridos y desescombros">
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/" class="bc-link">Inicio</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <a href="/productos" class="bc-link">Productos</a>
+        <span class="bc-sep" aria-hidden="true">›</span>
+        <span class="bc-current" aria-current="page">Áridos y Desescombros</span>
+      </nav>
+      <h1 class="hero-h1">Áridos y Desescombros en Toledo</h1>
+      <p class="hero-sub">
+        Arena, grava y gravilla a granel y en big-bag. Entrega directa a obra.
+      </p>
+      <div class="hero-badges">
+        <span class="hero-badge">✓ A granel y big-bag</span>
+        <span class="hero-badge">✓ Transporte propio</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── INTRO ─────────────────────────────────────────────────── -->
+  <section class="intro">
+    <div class="intro-inner">
+      <p class="intro-text">
+        En Suministros Morcuende S.L. disponemos de un amplio surtido de áridos para todo tipo de obra.
+        Arena de río, arena de miga, grava, gravilla y piedra decorativa, disponibles a granel y en big-bag.
+        Servicio de transporte con camión basculante propio a cualquier punto de Toledo y provincias limítrofes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── CATÁLOGO ──────────────────────────────────────────────── -->
+  <section class="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-inner">
+      <header class="section-header">
+        <h2 id="catalog-title" class="section-h2">Nuestro Catálogo de Áridos</h2>
+        <p class="section-sub">Áridos de máxima calidad para todo tipo de obra. Consulte disponibilidad y precios.</p>
+      </header>
+
+      <div class="products-grid">
+        {productos.map((p) => (
+          <article class="product-card">
+            <div class="card-img-wrap">
+              <img src={p.img} alt={p.title} class="card-img" loading="lazy" width="600" height="400" />
+              <span class={`card-badge badge-${p.badgeColor}`}>{p.badge}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">{p.title}</h3>
+              <p class="card-desc">{p.desc}</p>
+              <div class="card-specs">
+                {p.specs.map((s) => <span class="spec-pill">{s}</span>)}
+              </div>
+              <div class="card-price-row">
+                <span class="card-price">{p.precio}</span>
+              </div>
+              <a href="/contacto" class="card-btn card-btn--orange">
+                Solicitar presupuesto
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CÓMO PEDIRLO ──────────────────────────────────────────── -->
+  <section class="quote-section" aria-labelledby="quote-title">
+    <div class="quote-inner">
+      <header class="section-header">
+        <h2 id="quote-title" class="section-h2">¿Cómo solicitar áridos?</h2>
+        <p class="section-sub">Proceso sencillo y rápido. Presupuesto en menos de 24 horas.</p>
+      </header>
+      <div class="quote-box">
+        <div class="quote-steps">
+          <div class="q-step">
+            <div class="q-num">1</div>
+            <div class="q-text">
+              <strong>Contáctenos</strong>
+              <p>Indíquenos el tipo de árido, cantidad aproximada y dirección de la obra</p>
+            </div>
+          </div>
+          <div class="q-step">
+            <div class="q-num">2</div>
+            <div class="q-text">
+              <strong>Reciba su presupuesto</strong>
+              <p>Le enviamos precio con transporte incluido en menos de 24 horas</p>
+            </div>
+          </div>
+          <div class="q-step">
+            <div class="q-num">3</div>
+            <div class="q-text">
+              <strong>Entrega a pie de obra</strong>
+              <p>Nuestro camión descarga directamente donde lo necesite</p>
+            </div>
+          </div>
+        </div>
+        <div class="quote-actions">
+          <a href="https://wa.me/34670688999" target="_blank" rel="noopener noreferrer" class="quote-btn-wa">
+            WhatsApp: 670 68 89 99
+          </a>
+          <a href="/contacto" class="quote-btn-contact">Formulario de contacto</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CARACTERÍSTICAS ───────────────────────────────────────── -->
+  <section class="features-section" aria-labelledby="features-title">
+    <div class="features-inner">
+      <header class="section-header">
+        <h2 id="features-title" class="section-h2">¿Por qué elegirnos?</h2>
+      </header>
+      <div class="features-grid">
+        {features.map((f) => (
+          <div class="feature-item">
+            <div class="feature-icon" aria-hidden="true">
+              <Fragment set:html={f.icon} />
+            </div>
+            <h3 class="feature-title">{f.title}</h3>
+            <p class="feature-text">{f.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CTA FINAL ─────────────────────────────────────────────── -->
+  <section class="cta-section" aria-labelledby="cta-title">
+    <div class="cta-inner">
+      <h2 id="cta-title" class="cta-h2">¿Necesita áridos para su obra?</h2>
+      <p class="cta-sub">Llámenos y le damos precio al momento. Transporte incluido a toda la provincia.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/34670688999" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp: 670 68 89 99
+        </a>
+        <a href="/productos" class="btn-outline">Ver más productos</a>
+      </div>
+    </div>
+  </section>
+
+</Layout>
+
+<style>
+  /* ── Hero ───────────────────────────────────────────────────── */
+  .hero {
+    position: relative;
+    height: 20rem;
+    display: flex;
+    align-items: center;
+    background-image: url('/images/aridos1.jpg');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(30, 58, 95, 0.70);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    width: 100%;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    margin-bottom: 1rem;
+  }
+
+  .bc-link { color: rgba(255,255,255,0.65); text-decoration: none; transition: color 0.2s; }
+  .bc-link:hover { color: #f97316; }
+  .bc-sep { color: rgba(255,255,255,0.35); }
+  .bc-current { color: rgba(255,255,255,0.9); font-weight: 500; }
+
+  .hero-h1 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+    max-width: 700px;
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+    max-width: 560px;
+  }
+
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.3rem 0.9rem;
+    border: 1.5px solid rgba(255,255,255,0.6);
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  /* ── Intro ──────────────────────────────────────────────────── */
+  .intro { background: #fff; padding: 3rem 0; }
+
+  .intro-inner {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    text-align: center;
+  }
+
+  .intro-text { font-size: 1.05rem; color: #1e293b; line-height: 1.8; }
+
+  /* ── Section header ─────────────────────────────────────────── */
+  .section-header { text-align: center; margin-bottom: 3rem; }
+
+  .section-h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #1e3a5f;
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-sub { font-size: 0.95rem; color: #64748b; line-height: 1.6; }
+
+  /* ── Catálogo ───────────────────────────────────────────────── */
+  .catalog { background: #f8fafc; padding: 4rem 0; }
+
+  .catalog-inner { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .product-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(30,58,95,0.07);
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .product-card:hover {
+    box-shadow: 0 12px 32px rgba(30,58,95,0.15);
+    transform: translateY(-3px);
+  }
+
+  .card-img-wrap { position: relative; height: 11rem; overflow: hidden; flex-shrink: 0; }
+
+  .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+
+  .product-card:hover .card-img { transform: scale(1.05); }
+
+  .card-badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  .badge-orange { background: #f97316; color: #fff; }
+  .badge-green  { background: #16a34a; color: #fff; }
+  .badge-blue   { background: #2e75b6; color: #fff; }
+  .badge-gray   { background: #64748b; color: #fff; }
+  .badge-red    { background: #dc2626; color: #fff; }
+
+  .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.5rem;
+  }
+
+  .card-title { font-size: 0.95rem; font-weight: 700; color: #1e3a5f; line-height: 1.3; }
+
+  .card-desc { font-size: 0.82rem; color: #64748b; line-height: 1.6; flex: 1; }
+
+  .card-specs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+
+  .spec-pill {
+    font-size: 0.72rem;
+    font-weight: 500;
+    background: #f1f5f9;
+    color: #475569;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid #e2e8f0;
+  }
+
+  .card-price-row { display: flex; align-items: baseline; gap: 0.75rem; margin-top: 0.25rem; }
+
+  .card-price { font-size: 1.2rem; font-weight: 800; color: #f97316; }
+
+  .card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+    margin-top: auto;
+  }
+
+  .card-btn--blue { background: #1e3a5f; color: #fff; }
+  .card-btn--blue:hover { background: #2e75b6; transform: translateY(-1px); }
+  .card-btn--orange { background: #f97316; color: #fff; }
+  .card-btn--orange:hover { background: #ea6c00; transform: translateY(-1px); }
+
+  /* ── Cómo pedirlo ───────────────────────────────────────────── */
+  .quote-section { background: #fff; padding: 4rem 0; }
+
+  .quote-inner { max-width: 860px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .quote-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 2.5rem 2rem;
+  }
+
+  .quote-steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .q-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .q-num {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: #1e3a5f;
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .q-text strong { font-size: 0.9rem; color: #1e3a5f; display: block; margin-bottom: 0.3rem; }
+  .q-text p { font-size: 0.8rem; color: #64748b; line-height: 1.5; margin: 0; }
+
+  .quote-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .quote-btn-wa {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #25d366;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .quote-btn-wa:hover { background: #1ebe59; }
+
+  .quote-btn-contact {
+    display: inline-flex;
+    align-items: center;
+    background: #1e3a5f;
+    color: #fff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .quote-btn-contact:hover { background: #2e75b6; }
+
+  /* ── Features ───────────────────────────────────────────────── */
+  .features-section { background: #f8fafc; padding: 4rem 0; }
+
+  .features-inner { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+  }
+
+  .feature-item {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: box-shadow 0.25s ease;
+  }
+
+  .feature-item:hover { box-shadow: 0 6px 20px rgba(30,58,95,0.1); }
+
+  .feature-icon { width: 2.25rem; height: 2.25rem; color: #f97316; margin: 0 auto 0.75rem; }
+
+  .feature-icon :global(svg) { width: 100%; height: 100%; }
+
+  .feature-title { font-size: 0.9rem; font-weight: 700; color: #1e3a5f; margin-bottom: 0.4rem; }
+
+  .feature-text { font-size: 0.82rem; color: #64748b; line-height: 1.6; }
+
+  /* ── CTA ────────────────────────────────────────────────────── */
+  .cta-section { background: #1e3a5f; padding: 4rem 0; text-align: center; }
+
+  .cta-inner { max-width: 600px; margin: 0 auto; padding: 0 1.5rem; }
+
+  .cta-h2 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 0.75rem;
+    line-height: 1.2;
+  }
+
+  .cta-sub { font-size: 1rem; color: rgba(255,255,255,0.8); line-height: 1.6; margin-bottom: 2rem; }
+
+  .cta-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; }
+
+  .btn-whatsapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #25d366;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 700;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-whatsapp:hover { background: #1ebe59; transform: translateY(-2px); }
+  .btn-icon { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    padding: 0.8rem 1.75rem;
+    border-radius: 6px;
+    border: 2px solid rgba(255,255,255,0.55);
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  }
+
+  .btn-outline:hover { background: rgba(255,255,255,0.1); border-color: #fff; transform: translateY(-2px); }
+
+  /* ── Responsive ─────────────────────────────────────────────── */
+  @media (max-width: 1023px) {
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .features-grid { grid-template-columns: repeat(2, 1fr); }
+    .quote-steps { grid-template-columns: 1fr; max-width: 400px; margin-left: auto; margin-right: auto; }
+  }
+
+  @media (max-width: 639px) {
+    .hero { height: auto; min-height: 18rem; padding: 4rem 0; }
+    .products-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .btn-whatsapp, .btn-outline { width: 100%; justify-content: center; }
+    .quote-actions { flex-direction: column; align-items: center; }
+    .quote-btn-wa, .quote-btn-contact { width: 100%; justify-content: center; }
+  }
+</style>
